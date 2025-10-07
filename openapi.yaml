@@ -1,0 +1,31 @@
+openapi: 3.0.1
+info:
+  title: UniversalEnhanceTool
+  version: "1.0"
+paths:
+  /enhance:
+    post:
+      operationId: enhance
+      summary: Sharpen and brighten any image naturally.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                image_base64:
+                  type: string
+                  description: Base64-encoded JPEG/PNG image
+              required:
+                - image_base64
+      responses:
+        "200":
+          description: Enhanced image
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  enhanced_base64:
+                    type: string
